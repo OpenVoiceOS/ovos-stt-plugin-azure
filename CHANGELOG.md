@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/tree/0.0.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/compare/0.0.0a4...0.0.1a1)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3.x [\#16](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.0a4](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/tree/0.0.0a4) (2026-08-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/compare/0.0.0a3...0.0.0a4)
