@@ -110,6 +110,10 @@ same("subscription key value", next(r[2] for r in parts if r[1] == "`Ocp-Apim-Su
      f"the `{sent['Ocp-Apim-Subscription-Key'].attr}` key")
 same("profanity value", next(r[2] for r in parts if r[1] == "`profanity`"),
      f"the `{query['profanity'].attr}` key")
+same("language value", next(r[2] for r in parts if r[1] == "`language`"),
+     {"lang": "the selected language"}.get(ast.unparse(query["language"])))
+same("body value", next(r[2] for r in parts if r[0] == "Body"),
+     {"audio.get_wav_data()": "the audio as WAV data"}.get(ast.unparse(kwargs["data"])))
 
 args = execute.args
 names = [a.arg for a in args.args[1:]]
@@ -126,6 +130,8 @@ for page, text in (("readme.md", README), ("docs/python.md", PYTHON)):
         for node in ast.walk(ast.parse(code)):
             if isinstance(node, ast.ImportFrom) and node.module == "ovos_stt_plugin_azure":
                 same(f"import in {page}", [a.name for a in node.names], [cls.name])
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "stt.execute":
+                same(f"execute keywords in {page}", sorted({k.arg for k in node.keywords} - set(names)), [])
             if isinstance(node, ast.Dict):
                 keys = {k.value for k in node.keys}
                 same(f"example keys in {page}", sorted(keys - set(defaults)), [])
