@@ -104,6 +104,23 @@ same("response field", re.search(r"returns its `(\w+)` field", REQUEST)[1], retu
 documented = [r[0].strip("`").split("(")[0] for r in rows(PYTHON, "| Method | Result |")]
 same("methods", sorted(set(documented) - set(methods)), sorted(BASE_METHODS))
 
+query = dict(zip((k.value for k in kwargs["params"].keys), kwargs["params"].values))
+sent = dict(zip((k.value for k in headers.keys), headers.values))
+same("subscription key value", next(r[2] for r in parts if r[1] == "`Ocp-Apim-Subscription-Key`"),
+     f"the `{sent['Ocp-Apim-Subscription-Key'].attr}` key")
+same("profanity value", next(r[2] for r in parts if r[1] == "`profanity`"),
+     f"the `{query['profanity'].attr}` key")
+
+args = execute.args
+names = [a.arg for a in args.args[1:]]
+plain = len(names) - len(args.defaults)
+signature = ", ".join(names[:plain] + [f"{n}={ast.unparse(d)}" for n, d in zip(names[plain:], args.defaults)])
+results = {r[0].strip("`"): r[1] for r in rows(PYTHON, "| Method | Result |")}
+same("execute signature", f"execute({signature})" in results, True)
+languages = next(ast.unparse(n.value) for n in ast.walk(methods["available_languages"])
+                 if isinstance(n, ast.Return))
+same("available_languages", results["available_languages"] == "An empty set.", languages == "set()")
+
 for page, text in (("readme.md", README), ("docs/python.md", PYTHON)):
     for code in blocks(text, "python"):
         for node in ast.walk(ast.parse(code)):

@@ -30,7 +30,7 @@ The repository holds no test files.
 | Workflow | What it does on a pull request to `dev` |
 |---|---|
 | `build_tests.yml` | Builds and installs the package with the `test` extra. It runs no repository tests. |
-| `lint.yml` | Runs `ruff check`. |
+| `lint.yml` | Runs `ruff check` and `actionlint`. An `actionlint` finding fails the job. A `ruff` finding does not. |
 | `opm-check.yml` | Installs the package on Python 3.11 and checks the plugin entry point. |
 | `license_check.yml` | Checks the licenses of the dependencies. |
 | `pip_audit.yml` | Audits the dependencies for known vulnerabilities. |
@@ -48,7 +48,7 @@ No workflow runs `docs/check_examples.py`. Run it after a change to the code or 
 
 ## Rules
 
-- Do not edit `version.py`. `release_workflow.yml` publishes an alpha when a pull request merges into `dev`.
+- Do not edit `version.py`. `release_workflow.yml` publishes an alpha when a pull request merges into `dev`. A merge that changes only documentation publishes no alpha. A `.py` file in `docs/` is not documentation for this rule.
 - `publish_stable.yml` publishes the stable release on a push to `master` or `main`.
 - `conventional-label.yml` labels each pull request from its title. Use a conventional commit prefix.
 - A change to a config key, a default or the request needs the same change in `readme.md` and `docs/`.

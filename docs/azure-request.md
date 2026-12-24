@@ -36,11 +36,18 @@ The audio leaves the device and goes to Microsoft.
 
 The plugin takes the first value that exists:
 
-1. The `language` argument of the call. The plugin sends it without a change.
+1. The `language` argument of `execute`. The plugin sends it without a change.
 2. The `lang` key of the configuration.
 3. The language of the OpenVoiceOS session.
 
 The plugin manager puts a value from step 2 or step 3 in BCP-47 form.
+
+`transcribe` gives its `lang` argument to `execute`.
+The value `auto` is an exception.
+For `auto`, `transcribe` first runs the language detector that `bind` attaches to the plugin.
+The plugin then sends the detected language.
+If there is no detector, or the detection fails, the plugin uses step 2 or step 3.
+
 The OpenVoiceOS listener gives a language with each call, so step 1 applies there.
 
 The plugin holds no list of languages: `available_languages` returns an empty set.
