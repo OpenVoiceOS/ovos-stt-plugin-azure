@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a2](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/tree/0.0.1a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/compare/0.0.1a1...0.0.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#18](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a1](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/tree/0.0.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-stt-plugin-azure/compare/0.0.0a4...0.0.1a1)
